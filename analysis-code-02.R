@@ -54,12 +54,18 @@ conc2 <- conc1 |>
          PRONOMINALITY_TH1 = factor(PRONOMINALITY_TH1, levels = c("nonpron", "pron"))) |> 
   mutate(SYNTAX2 = if_else(SYNTAX == "ditransitive", 0L, 1L)) |> 
   mutate(LOG10_REC_LENGTH_IN_CHAR = log10(REC_LENGTH_IN_CHAR),
-         LOG10_TH_LENGTH_IN_CHAR = log10(TH_LENGTH_IN_CHAR))
+         LOG10_TH_LENGTH_IN_CHAR = log10(TH_LENGTH_IN_CHAR),
+         REC_LENGTH_IN_WORD = str_count(REC_LEX, pattern = stringr::boundary("word")),
+         TH_LENGTH_IN_WORD = str_count(TH_LEX, pattern = stringr::boundary("word")),
+         LOG10_REC_LENGTH_IN_WORD = log10(REC_LENGTH_IN_WORD),
+         LOG10_TH_LENGTH_IN_WORD = log10(TH_LENGTH_IN_WORD))
 
 attach(conc2)
 
-spineplot(SYNTAX ~ LOG10_TH_LENGTH_IN_CHAR)
-spineplot(SYNTAX ~ LOG10_REC_LENGTH_IN_CHAR)
+# spineplot(SYNTAX ~ LOG10_TH_LENGTH_IN_CHAR)
+# spineplot(SYNTAX ~ LOG10_REC_LENGTH_IN_CHAR)
+spineplot(SYNTAX ~ LOG10_TH_LENGTH_IN_WORD)
+spineplot(SYNTAX ~ LOG10_REC_LENGTH_IN_WORD)
 
 assocstats(table(SYNTAX, PRONOMINALITY_REC1))
 assoc(table(SYNTAX, PRONOMINALITY_REC1), shade = TRUE)
@@ -67,8 +73,10 @@ assoc(table(SYNTAX, PRONOMINALITY_REC1), shade = TRUE)
 assocstats(table(SYNTAX, PRONOMINALITY_TH))
 assoc(table(SYNTAX, PRONOMINALITY_TH), shade = TRUE)
 
-assocstats(table(SYNTAX, ANIMACY_REC))
-assoc(table(SYNTAX, ANIMACY_REC), shade = TRUE)
+# assocstats(table(SYNTAX, ANIMACY_REC))
+# assoc(table(SYNTAX, ANIMACY_REC), shade = TRUE)
+assocstats(table(SYNTAX, ANIMACY_RECIP))
+assoc(table(SYNTAX, ANIMACY_RECIP), shade = TRUE)
 
 assocstats(table(SYNTAX, TH_DEF2))
 assoc(table(SYNTAX, TH_DEF2), shade = TRUE)
@@ -78,14 +86,21 @@ assoc(table(SYNTAX, REC_DEF2), shade = TRUE)
 
 # Conditional Inference Tree model =======
 set.seed(118)
-dtr <- party::ctree(SYNTAX ~ PRONOMINALITY_REC1 + 
-                      PRONOMINALITY_TH + 
-                      ANIMACY_REC + 
-                      ANIMACY_TH + 
+dtr <- party::ctree(SYNTAX ~ # PRONOMINALITY_REC + 
+                      PRONOMINALITY_REC2 + 
+                      # PRONOMINALITY_TH +
+                      PRONOMINALITY_TH1 +
+                      # ANIMACY_REC + 
+                      ANIMACY_RECIP +
+                      # ANIMACY_TH + 
+                      ANIMACY_THM +
                       TH_DEF2 + 
                       REC_DEF2 + 
-                      LOG10_REC_LENGTH_IN_CHAR + 
-                      LOG10_TH_LENGTH_IN_CHAR,
+                      # LOG10_REC_LENGTH_IN_CHAR +
+                      LOG10_REC_LENGTH_IN_WORD +
+                      SEM_CLASS +
+                      # LOG10_TH_LENGTH_IN_CHAR +
+                      LOG10_TH_LENGTH_IN_WORD,
                     data = conc2, 
                     controls = party::ctree_control(testtype = "MonteCarlo")
 )
@@ -96,31 +111,38 @@ dev.off()
 
 addmargins(table(predict(dtr), conc2$SYNTAX))
 round((table(predict(dtr), conc2$SYNTAX)[1] + table(predict(dtr), conc2$SYNTAX)[4])/
-  sum(table(predict(dtr), conc2$SYNTAX)), digits = 2)
+  sum(table(predict(dtr), conc2$SYNTAX)), digits = 3)
 
 # compute C-index for binary response (Levshina 2015: 299, blue box)
 dtr_ctree_pred <- unlist(party::treeresponse(dtr))[c(FALSE, TRUE)]
 round(Hmisc::somers2(dtr_ctree_pred, as.numeric(conc2$SYNTAX) - 1)[1], digits = 3)
 
 # Random Forest ===== 
-set.seed(128)
-dtr_rf <- party::cforest(SYNTAX ~ PRONOMINALITY_REC1 + 
-                           PRONOMINALITY_TH + 
-                           ANIMACY_REC + 
-                           ANIMACY_TH + 
+set.seed(4000)
+dtr_rf <- party::cforest(SYNTAX ~ # PRONOMINALITY_REC1 + 
+                           PRONOMINALITY_REC2 + 
+                           # PRONOMINALITY_TH + 
+                           PRONOMINALITY_TH1 +
+                           # ANIMACY_REC + 
+                           ANIMACY_RECIP +
+                           # ANIMACY_TH + 
+                           ANIMACY_THM +
                            TH_DEF2 + 
                            REC_DEF2 + 
-                           LOG10_REC_LENGTH_IN_CHAR + 
-                           LOG10_TH_LENGTH_IN_CHAR,
+                           # LOG10_REC_LENGTH_IN_CHAR +
+                           LOG10_REC_LENGTH_IN_WORD +
+                           SEM_CLASS +
+                           # LOG10_TH_LENGTH_IN_CHAR +
+                           LOG10_TH_LENGTH_IN_WORD,
                          data = subset(conc2), 
                          controls = party::cforest_unbiased(ntree = 2000, 
-                                                            mtry = 3))
+                                                            mtry = 7))
 dtr_varimp <- party::varimp(dtr_rf, conditional = TRUE)
 sort(round(dtr_varimp, 3), decreasing = TRUE)
 
 png("figs/4-variable-importance.png", 
-    units = "in", width = 8, height = 6, res = 300)
-dotchart(sort(dtr_varimp), main = "Conditional Importance of Variables")
+    units = "in", width = 8, height = 5.5, res = 300)
+dotchart(sort(dtr_varimp), main = "Conditional Importance of Factors")
 dev.off()
 
 addmargins(table(predict(dtr_rf), conc2$SYNTAX))
