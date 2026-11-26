@@ -1,5 +1,5 @@
 ---
-title: "Predicting the constructional variation of “*memberi*” ‘give’"
+title: "Modelling the ditransitive alternation of “*memberi*” ‘give’ with Conditional Inference Trees and Random Forests"
 format:
   html: 
     page-layout: full
@@ -49,10 +49,12 @@ library(party)
 library(vcd)
 library(glossr)
 
-glossed <- read_xlsx("excel-data/the-glossed-examples.xlsx") |> 
-  mutate(source = if_else(str_detect(source, "\\@"),
-                          source,
-                          str_c("(", source, ")", sep = "")))
+# glossed <- read_xlsx("excel-data/the-glossed-examples.xlsx") |> 
+#   mutate(source = if_else(str_detect(source, "\\@"),
+#                           source,
+#                           str_c("(", source, ")", sep = "")))
+# glossed |> write_tsv("data/the-glossed-examples.tsv")
+glossed <- read_tsv("data/the-glossed-examples.tsv")
 glossed_label <- gloss_factory(glossed, ignore_columns = "language")
 
 # load the concordance data in .xlsx (to keep updated) ======
@@ -141,13 +143,46 @@ conc3 <- conc2 |>
 # https://www.kompas.id/artikel/prabowo-ideologi-harus-bisa-beri-kesejahteraan-rakyat/
 ```
 
+::: {custom-style="Author"}
+
+Gede Primahadi Wijaya Rajeg
+
+*Fakultas Ilmu Budaya, Universitas Udayana*
+
+my email
+:::
+
+::: {custom-style="AbstractTitle"}
+_**Abstrak**_
+:::
+
+::: {custom-style="Abstract"}
+_Penelitian terdahulu terhadap verba “memberi” di Bahasa Indonesia menemukan kemunculan berimbang verba tersebut dalam dua konstruksi sintaksis: Konstruksi Objek Ganda (merealisasikan Penerima dan Tema sebagai frasa nomina) dan Konstruksi Objek Taklangsung (merealisasikan Penerima dalam frasa preposisi dan Tema sebagai frasa nomina). Makalah ini menerapkan teknik kuantitatif mutakhir, “Conditional Inference Trees” dan “Random Forests”, guna menentukan variabel/faktor yang membedakan pilihan penggunaan konstruksi tersebut dengan “memberi”. Hasil penelitian menunjukkan bahwa (i) bentuk realisasi Penerima (pronomina atau non-pronomina) dan (ii) kebernyawaan (“animacy”) dari Penerima menjadi dua faktor utama dalam pilihan kedua konstruksi tersebut. Temuan ini sejalan dengan sebagian temuan dari kajian kuantitatif untuk verba serupa di bahasa Inggris dan Jerman. Secara umum, makalah ini menunjukkan bukti lanjutan bahwa tatabahasa secara umum bersifat probabilistik dan multifaktorial._
+
+_**kata kunci**: konstruksi dwitransitif, alternasi sintaksis, linguistik korpus kuantitatif, Austronesia_
+
+:::
+
+
+
+::: {custom-style="AbstractTitle"}
+**Abstract**
+:::
+
+::: {custom-style="Abstract"}
+A previous study on the verb *memberi* ‘give’ in Standard Indonesian reveals that the verb can appear relatively equally frequently with the *Double Object Construction* (encoding both the Recipient and the Theme as unmarked noun phrases) and the *Indirect Object Construction* (encoding the Theme as an unmarked noun phrase while flagging the Recipient with a preposition). This paper extends that study by analysing variables/factors that best discriminate the use of the constructions. By applying state-of-the-art quantitative techniques (*Conditional Inference Trees* and *Random Forests*), this study identifies the importance of pronominality and animacy of the Recipient in discriminating the choice of the constructions. These results converge with some of the findings from previous corpus studies of GIVE verbs in English and German. In sum, the present paper provides further evidence for the probabilistic, multifactorial nature of grammar in general.
+
+**keywords**: ditransitive construction, syntactic alternation, quantitative corpus linguistics, Austronesian
+
+:::
+
 ## Introduction
 
 The possibility of verbs to appear in multiple syntactic patterns is a key aspect of alternation research in the domain of syntax [@mateu2014; @levin1993]. Amongst the extensively studied alternation phenomenon is the so-called “dative alternation” [@haspelmath2015, 25]. A well-known example is the English verb *give*, where it can appear in two syntactic constructions: (i) the Double Object Construction (DOC) (e.g., “*Kim gave Lee a box*”) and (ii) the Prepositional Dative Construction/Indirect Object Construction (IOC) (“*Kim gave a box to Lee*”) [examples are from @haspelmath2015, 20]. *Give* lexicalises the Ditransitive Construction whereby it invokes the present of a giver, a thing given (a Theme) and a Recipient (a receptor of the Theme) (see @sec-dtr-overview for an overview from the typological perspective).
 
-Bresnan and colleagues [@bresnan2007; @bresnan2008; @bresnan2010] have conducted a series of quantitative corpus-based studies to determine what variables strongly condition the use of one of the two constructions for *give* and GIVE-like verbs in English. They found that features of the Recipient and the Theme determine the choice of the constructions (see @sec-discussion). The overall aim of their study is to highlight the probabilistic, quantitative nature of grammar, with special focus on syntactic alternation in the Ditransitive Construction.
+Bresnan and colleagues [@bresnan2007; @bresnan2008; @bresnan2010] have conducted a series of quantitative corpus-based studies to determine what variables strongly condition the use of one of the two constructions for *give* and GIVE-like verbs in English. They found that features of the Recipient and the Theme determine the choice of the constructions (see @sec-discussion). The overall aim of their study is to further highlight the probabilistic, quantitative nature of grammar [cf. @probabil2003], with special focus on syntactic alternation in the Ditransitive Construction.
 
-The aim of this article is to present quantitative corpus-based studies in revealing factors that condition the choice of the DOC and IOC for *beri* ‘give’ in Standard Indonesian (SI). Previous existing studies on SI’s *beri* (see @sec-idr-give) have not addressed this issue. This article applies two quantitative techniques used in variational linguistics: *Conditional Inference Tree* and *Random Forest*.
+The aim of this article is to present quantitative corpus-based studies in revealing factors that condition the choice of the DOC and IOC for *beri* ‘give’ in Standard Indonesian (SI). Previous existing studies on SI’s *beri* (see @sec-idr-give) have not addressed this issue. This article applies two quantitative techniques used in variational linguistics: *Conditional Inference Tree* and *Random Forests*.
 
 The reminder of this paper is organised as follows. The next section (Literature Review) discusses two sub-points: first, an overview of the verb *beri*, including the existing studies from the introspective and corpus-based perspectives; second, the latest typological perspective on the Ditransitive Construction. The section after it describes the methodological aspect of the paper, including the presentation of variables annotated from the corpus usage data of the verb. The Results and Discussion follows the Methodology before the Conclusion is presented at the end.
 
@@ -262,7 +297,7 @@ The Secundative Alignment is excluded in the present paper because it is not att
 
 ### Data source {#sec-data-source}
 
-This paper re-uses the open usage data of *memberi* [available at @rajeg2022]. The data is in the form of keyword-in-context (KWIC)/concordance display (see @fig-concord); in such a display, the target verb (under the column `NODE`) is surrounded by the preceding (`LEFT`) and following (`RIGHT`) contexts.
+This paper re-uses the open usage data of *memberi* [available at @rajeg2022]. The data is in the form of keyword-in-context (KWIC)/concordance display (see @fig-concord). In such a display, the target verb (under the column `NODE`) is surrounded by the preceding (`LEFT`) and following (`RIGHT`) contexts; the slash (e.g., “/nn”, “/sc” etc.) represents the part-of-speech (POS) tagging of each word-token.
 
 ```{r}
 #| label: fig-concord
@@ -271,6 +306,10 @@ This paper re-uses the open usage data of *memberi* [available at @rajeg2022]. T
 knitr::include_graphics("figs/beri-conc.png")
 
 ```
+
+The corpus file from which the concordance data was retrieved was called “UI-1M-tagged.txt” (902,473 word-tokens) [@pisceldo2009; @adriani2009].
+
+In the original study [@rajeg2023, 153], a 200-random sample of sentences for *memberi* were extracted in the form of KWIC (before being further analysed). In the present study, the relevant sentences for the statistical analyses are those where *memberi* appears explicitly with the R and T arguments; the total of these is `{r} nrow(conc3)` tokens: `{r} unname(table(conc3$Construction)[names(table(conc3$Construction)) == "DOC"])` tokens of Double Object Construction and `{r} unname(table(conc3$Construction)[names(table(conc3$Construction)) == "IOC"])` tokens of Indirect Object Construction (*p*~Exact~ ~Binomial~ = `{r} round(binom.test(table(conc3$Construction))$p.value, 3)`; not a statistically significant difference).
 
 Previous study using this data only identified the syntactic construction in which the verb appears [@rajeg2023]. The main reason to re-use the existing data (rather than generating a new data from different corpora) is to have the same baseline data source in enriching the univariate finding of the previous quantitative corpus study for the construction type of *memberi* with the findings from the present study, that analyses multivariate data. The present paper further analysed the existing concordance data in terms of variables that Bresnan and Hay [-@bresnan2008] proposed in the study of *give* (see @sec-data-annotation).
 
@@ -294,13 +333,17 @@ The other two variables are Age of Speakers and Language Varieties. These two ar
 
 ### Data analyses {#sec-data-analysis}
 
-The annotated concordance data were analysed using two non-parametric models of regression and classification, namely *Conditional Inference Trees* (CIT) (@sec-cit-result) and *Random Forest* (RF) (@sec-rforest-result). The computations were performed in R [@r_2026] with the programmatic functions from the `party` R package [@hothorn_party_2026] [see also @hothorn_2006; @Zeileis_2008; @strobl_2007; @strobl_2008]; the steps to perform these statistical analyses in R are explicated in Levshina [-@levshina2015, Ch. 14]. Tagliamonte and Baayen’s [-@tagliamonte2012] paper introduced the application of CIT and RF in linguistics.
+The annotated concordance data were analysed using two non-parametric models of regression and classification, namely *Conditional Inference Trees* (CIT) (@sec-cit-result) and *Random Forests* (RF) (@sec-rforest-result). The computations were performed in R [@r_2026] with the programmatic functions from the `party` R package [@hothorn_party_2026] [see also @hothorn_2006; @Zeileis_2008; @strobl_2007; @strobl_2008]; the steps to perform these statistical analyses in R are explicated in Levshina [-@levshina2015, Ch. 14]. Tagliamonte and Baayen’s [-@tagliamonte2012] paper introduced the application of CIT and RF in linguistics.
 
 The CIT’s classification is based on “binary recursive partitioning” [@levshina2015, 291]. This partitioning firstly (i) tests the association of any independent variables (as described in @sec-data-annotation) with the outcome, dependent variable (namely the Double Object and Indirect-Object Constructions occurring with *memberi*), and (ii) selects which of these independent variables exhibiting the strongest association with the outcome, dependent variable. Secondly, given the strongly associated independent variable, the partitioning algorithm performs a binary split for the categories in that variable. For example, if an independent variable has two categories (i.e., X and Y), one subset of the binary splits will contain all cases of X and the other subset will contain all observation of Y. If the variable has more than two categories (e.g., X, Y, and Z), one subset will contain the observations of Y and Z while the other will contain the observations of X (see @sec-cit-result for the results). These two steps are repeated for each subset and the algorithm will stop when there are no independent variables that are associated with the dependent variable at a pre-defined level of statistical significance [cf. @levshina2015, 291-292, for further details].
 
-The Random Forest (RF) is a follow-up on the many CIT outputs (i.e., many conditional trees). RF will produce the “importance measure” for every independent variable, “averaged over many conditional trees”. Given all other independent variables, the importance measure represents the impact of each variable in the model [@levshina2015, 292].
+The Random Forests (RF) is a follow-up on the many CIT outputs (i.e., many conditional trees). RF will produce the “importance measure” for every independent variable, “averaged over many conditional trees”. Given all other independent variables, the importance measure represents the impact of each variable in the model [@levshina2015, 292].
 
 The choice of CIT and RF for this study is motivated by their usefulness in the context of data sparseness, highly correlated independent variables/predictors, high-order interactions, and robustness given the presence of outliers [@levshina2015, 292; @tagliamonte2012]. To illustrate a possible correlation between independent variables, we could consider the tendency of pronouns (“pronominality”) to be shorter (“length”), definite (“definiteness”), and animate (“animacy”) than non-pronouns (e.g., lexical noun phrase) [cf. @bresnan2007, 76-77]. Moreover, the partitioning technique used in the classification of the variables is non-parametric, meaning that “it does not require distributional assumptions to be met” [@levshina2015, 292].
+
+### Data and codes availability {#sec-open-data}
+
+This paper was fully written with R [@r_2026] in [RStudio](https://posit.co/downloads) (version 2026.11.0) using *Quarto* (https://quarto.org). *Quarto* allows interweaving regular texts and programmatic R codes for statistical analyses, visualisations, and reproducibility. The interlinear glossings were produced using the `glossr` R package [@montes_glossr]. The underlying *Quarto* file and relevant data for this paper are openly available at \[**to be given after peer-review**\].
 
 ## Results and discussion
 
@@ -339,22 +382,25 @@ The binary splits of the independent, predictor variables form ‘branches’ an
 
 The ‘branches’ are represented by the categories (or levels) of a given variable. For instance, the `pron` (pronouns) and `nonpron` (non-pronouns) are categories (‘branches’) from the split in the pronominality of the Recipient (`Pronominality_Rec`). The bar plots at the bottom (i.e., the ‘leaves’) represent the end nodes (‘bins’), each of which contains the proportion of the Double Object Construction (DOC; Neutral Alignment) and the Indirect Object Construction (IOC; Indirective Alignment) with a given combination of features (for example, Node 4 contains all cases of DOC and IOC of *memberi* with Recipient that are non-pronominal and not representing human or animal in the Animacy variable).
 
-Based on @fig-citree, there are two variables that are significantly associated with the choice of the Double Object Construction (DOC) and the Indirect Object Construction (IOC) of *memberi* in the studied sample: (i) the pronominality and (ii) the animacy of the Recipient. The first, major split at the top of the tree divides the data between pronoun (left) and non-pronoun (right) Recipient. The pronoun (`pron`) branch on the left directly shows the much higher proportion of DOC usage (over IOC) for *memberi* (Node 2).
+Based on @fig-citree, there are two variables that are significantly associated with the choice of the Double Object Construction (DOC) and the Indirect Object Construction (IOC) of *memberi* in the studied sample: (i) the pronominality and (ii) the animacy of the Recipient. The first, major split at the top of the tree divides the data between pronoun (left) and non-pronoun (right) Recipient. The pronoun (`pron`) branch on the left directly shows the much higher proportion of DOC usage (example @doc-pronoun-r) as opposed to the IOC (@ioc-pronoun-r) (Node 2).
 
-- example of DOC with pronominal Recipient
-- example of IOC with pronominal Recipient
+```{r ex-doc-pronoun-r}
+glossed_label("doc-pronoun-r", "ioc-pronoun-r")
+```
 
 The right branch, namely the non-pronoun Recipient is further split into two branches: animal and human Recipient (Node 5) and other Recipient (Node 4). It is clear that the use of *memberi* with (i) the non-pronominal and animal/human Recipient (Node 5) triggers a higher proportion of DOC as opposed to (ii) the non-animal/human (i.e., other) and non-pronominal Recipient, which predominantly triggers the IOC use (Node 4).
 
-Below are the DOC examples of *memberi* co-occurring with Recipient that is animate and non-pronominal (Node 5) vs. Recipient that is inanimate and non-pronominal (Node 4).
+Example (@doc-animate-nonpron-r) exemplifies the DOC attestation of *memberi* with Recipient that is animate and non-pronominal (Node 5). Example (@doc-inanimate-nonpron-r) illustrates the DOC usage of *memberi* with inanimate, non-pronominal Recipient (Node 4).
 
-- ex. DOC animate, non-pron Rec
-- ex. DOC inanimate, non-pron Rec
+```{r ex-doc-nonpronoun-r}
+glossed_label("doc-animate-nonpron-r", "doc-inanimate-nonpron-r")
+```
 
-Examples (XXX) demonstrate the IOC usage of *memberi* co-occurring with Recipient that is animate and non-pronominal (Node 5) vs. Recipient that is inanimate and non-pronominal (Node 4).
+As a matter of completion, example (@ioc-animate-nonpron-r) shows the IOC usage of *memberi* with animate, non-pronominal Recipient (Node 5) while example (@ioc-inanimate-nonpron-r) illustrates the IOC usage with inanimate, non-pronominal Recipient (Node 4).
 
-- ex. IOC animate, non-pron Rec
-- ex. IOC inanimate, non-pron Rec
+```{r ex-ioc-nonpronoun-r}
+glossed_label("ioc-animate-nonpron-r", "ioc-inanimate-nonpron-r")
+```
 
 The next question is whether the tree represent the data well. This can be answered by cross-tabulating (i) the predicted probabilities of the constructions with (ii) the actual distribution of the construction (i.e., the observed outcomes) in the concordance data (see @tbl-citree-predict).
 
@@ -378,7 +424,7 @@ The proportion of correct predictions by the model is calculated by adding up th
 
 It should be noted that the actual observation of the DOC in the concordance data is `{r} table(conc3$Construction)[names(table(conc3$Construction)) == "DOC"]` tokens while the IOC is `{r} table(conc3$Construction)[names(table(conc3$Construction)) == "IOC"]` tokens; this can be seen in the sums of the columns in @tbl-citree-predict. The sums of the rows in @tbl-citree-predict, then, indicates that the CIT model slightly overpredicts the DOC by `{r} tbl_citree_predict[1,3]-tbl_citree_predict[3,1]` tokens (from the actual observation of `{r} table(conc3$Construction)[names(table(conc3$Construction)) == "DOC"]` tokens in the sample), and underpredicts the IOC by the same tokens.
 
-Another typical measure in a regression analysis is the so-called “goodness-of-fit statistics”, most frequently the “concordance index *C*” [@levshina2015, 259]. For a binary dependent variable, such as the two construction choices of the DOC and IOC, the *C* index indicates the proportion of the times when the model (in this case the CIT model) predicts a higher probability of the DOC for *memberi* sentence with the DOC, and a higher probability of the IOC for *memberi* sentence with the IOC. The goodness-of-fit index of this CIT model is *C* = `{r} unname(dtr_ctree_c_index)`. This value means that, for `{r} unname(dtr_ctree_c_index) * 100`% of all the possible combination pairs of the DOC and IOC sentences, the predicted probability of DOC is higher for the sentence where the speaker actually used the DOC with *memberi* than for the sentence where the IOC is used. The *C*-index was computed with the `somers2()` function in the `Hmisc` R package [@hmisc_2026; see @levshina2015, 299, for the R codes to compute the *C* index of the CIT and Random Forest models].
+Another typical measure in a regression analysis is the so-called “goodness-of-fit statistics”, most frequently the “concordance index *C*” [@levshina2015, 259]. For a binary dependent variable, such as the two construction choices of the DOC and IOC, the *C* index indicates the proportion of the times when the model (in this case the CIT model) predicts a higher probability of the DOC for *memberi* sentence with the DOC, and a higher probability of the IOC for *memberi* sentence with the IOC. The goodness-of-fit index of this CIT model is *C* = `{r} unname(dtr_ctree_c_index)`. This value means that, for `{r} unname(dtr_ctree_c_index) * 100`% of all the possible combination pairs of the DOC and IOC sentences, the predicted probability of DOC is higher for the sentence where the speaker actually used the DOC with *memberi* than for the sentence where the IOC is used. The *C*-index was computed with the `somers2()` function in the `Hmisc` R package [@hmisc_2026; see @levshina2015, 299, for the R codes to compute the *C* index of the CIT and Random Forests models].
 
 In terms of the quality scale, the *C*-index is classified as in @tbl-c-index-scale.
 
@@ -396,9 +442,9 @@ tribble(~Value, ~Interpretation,
 
 The *C*-index of `{r} unname(dtr_ctree_c_index)` belongs to the ‘acceptable discrimination’ in the ability of the model to discriminate between all pairs of sentences with *memberi* that differ in the syntactic constructions.
 
-### The Random Forest (RF) model {#sec-rforest-result}
+### The Random Forests (RF) model {#sec-rforest-result}
 
-As briefly mentioned in @sec-data-analysis, the Random Forest (RF) model quantifies the averaged importance of the independent variables over many conditional inference trees. The RF was produced using the `cforest()` function from the `party` R package [@hothorn_party_2026; @levshina2015, 297]. The variable importance/impact measure was then computed (on the basis of the the output of the `cforest()`) using the `varimp()` function from the `party` R package [@hothorn_party_2026; @levshina2015, 298]. This variable importance measure can be visualised as a dot chart using the `dotchart()` function in the base R installation (see @fig-rforest).
+As briefly mentioned in @sec-data-analysis, the Random Forests (RF) model quantifies the averaged importance of the independent variables over many conditional inference trees. The RF was produced using the `cforest()` function from the `party` R package [@hothorn_party_2026; @levshina2015, 297]. The variable importance/impact measure was then computed (on the basis of the the output of the `cforest()`) using the `varimp()` function from the `party` R package [@hothorn_party_2026; @levshina2015, 298]. This variable importance measure can be visualised as a dot chart using the `dotchart()` function in the base R installation (see @fig-rforest).
 
 ```{r random-forest-computation}
 #| echo: false
@@ -429,14 +475,14 @@ write_rds(dtr_varimp, file = "data/dtr_varimp.rds")
 ```{r}
 #| label: fig-rforest
 #| fig-cap: "Conditional Importance of Variables in the choice of the Double Object and Indirect Object constructions for “memberi” ‘AV.give’"
-#| fig-asp: 0.9
-#| fig-width: 8
+#| fig-asp: 0.7
+#| fig-width: 7
 
 dtr_rf <- read_rds("data/dtr_rf.rds")
 dtr_varimp <- read_rds("data/dtr_varimp.rds")
 dtr_varimp2 <- sort(round(dtr_varimp, 3), decreasing = TRUE)
 
-dotchart(sort(dtr_varimp))
+dotchart(sort(dtr_varimp), pch = 21, bg = "royalblue")
 ```
 
 @fig-rforest demonstrates that, in the studied concordance data, the animacy of the Recipient (`Animacy_Rec`) is the most important predictor (`{r} unname(dtr_varimp2[names(dtr_varimp2) == "Animacy_Rec"])`), followed by the pronominality of the Recipient (`Pronominality_Rec`) (`{r} unname(dtr_varimp2[names(dtr_varimp2) == "Pronominality_Rec"])`). These two are also the most statistically significant predictors responsible for the splits in the CIT model (@sec-cit-result, @fig-citree). The remainder of the variables does not seem to exhibit discriminatory impact in the studied concordance data.
@@ -445,7 +491,7 @@ As in the CIT model (@sec-cit-result, @tbl-citree-predict), the accuracy measure
 
 ```{r}
 #| label: tbl-rforest-predict
-#| tbl-cap: "Crosstabulation of the predicted probabilites (rows) and the observed outcoms (columns) from the Random Forest model"
+#| tbl-cap: "Crosstabulation of the predicted probabilites (rows) and the observed outcoms (columns) from the Random Forests model"
 
 tbl_rforest_predict <- addmargins(table(predict(dtr_rf), conc3$Construction)) 
 tbl_rforest_predict |> 
@@ -462,24 +508,16 @@ The correct predictions are `{r} correct_prediction_rforest` or `{r} correct_pre
 
 ### Discussion {#sec-discussion}
 
-In Bresnan and Hay’s [-@bresnan2008, 251, Table 1] paper, they found all variables being statistically significant predictors for the choice of the constructions for *give*. Bresnan and Hay [-@bresnan2008, 250] identified the preference of the Indirect Object Construction (IOC) with longer, nominal (i.e., non-pronominal), inanimate, or non-given (i.e., discourse-new) Recipient. On the contrary, shorter, pronominal, animate or given (i.e, discourse-old) Recipient favours the Double Object Construction (DOC) [@bresnan2008, 250].
+In Bresnan and Hay’s [-@bresnan2008, 251, Table 1] paper, they found all variables being statistically significant predictors for the choice of the constructions for *give*. Bresnan and Hay [-@bresnan2008, 250] identified the preference of the Indirect Object Construction (IOC) with longer, nominal (i.e., non-pronominal), inanimate, or non-given (i.e., discourse-new) Recipient. On the contrary, shorter, pronominal, animate or given (i.e, discourse-old) Recipient favours the Double Object Construction (DOC) [@bresnan2008, 250]. Similar finding for the (most) importance of the Animacy of the Recipient is reported in the present-day German [@vaere2021, 90, Figure 1] (but with different syntactic constructions, which are both of the Indirective Alignment type [@vaere2021, 77]).
 
-The CIT model in the present paper only identifies two statistically significant variables/predictors for the choice of the two syntactic constructions of *memberi* ‘give’; both of them relate to the feature of the Recipient: the pronominality and animacy of the Recipient. The present study identified similar tendencies as those with the English *give* with respect to these two variables. The pronominal Recipient favours the DOC usage of *memberi* over the IOC. When the Recipient is nominal (i.e., non-pronominal), its animacy will determine which construction will be proportionaly more frequently used: non-animate nominal Recipient of *memberi* is proportionally more frequently expressed via the IOC compared to the more frequent use of the DOC for the animate, nominal Recipient.
+The CIT model in the present paper only identifies two statistically significant variables/predictors for the choice of the two syntactic constructions of *memberi* ‘give’; both of them relate to the feature of the Recipient: the pronominality and animacy of the Recipient. The present study identified similar tendencies as those with the English *give* with respect to these two variables. The pronominal Recipient favours the DOC usage of *memberi* over the IOC (Node 2 in @fig-citree). When the Recipient is nominal (i.e., non-pronominal), its animacy will determine which construction will be proportionally more frequently used: non-animate nominal Recipient of *memberi* is relatively more frequently expressed via the IOC (Node 4 in @fig-citree) compared to the more frequent use of the DOC for the animate, nominal Recipient (Node 5 in @fig-citree). The present study further evinces the probabilistic nature of syntactic alternation that is motivated by multiple factors that operate simultaneously [@probabil2003; @vaere2021, 96-97].
 
 ## Conclusion
 
-- re-state the question of choice for a relatively equal distribution of two constructions
+The aim of this study is to extend previous corpus study of ***mem**beri* ‘give’ in Standard Indonesian (SI) that only investigated the distribution of the verb’s syntactic constructions, which turned out to be statistically relatively equal between the Double Object (DOC) and Indirect Object Constructions (IOC). In this study, the same usage data was re-used and further analysed to determine factors that motivate the choice of one of these two constructions for ***mem**beri*. State-of-the-art statistical techniques were applied, namely the *Conditional Inference Trees* (CIT) (@fig-citree) and the *Random Forests* (RF) (@fig-rforest) models, to determine which factors best distinguish the two constructions for ***mem**beri*. This is the gap in the study of Ditransitive Construction, especially with ***mem**beri*, in SI.
 
-- re-state the method used to answer the question
+The central finding from this study to some extent converges with previous quantitative studies of GIVE verbs, especially in English and German. In particular, this study found that the choice of DOC vs. IOC is also determined by the pronominality of the Recipient (@fig-citree). Pronoun is preferred for the DOC over IOC (@fig-citree, Node 2). While this study did not directly analyse Discourse Accessibility (i.e., givenness of the R and T arguments), which is a clear limitation of this study, pronominal expression of an argument could be viewed as an indirect clue towards the givenness of that argument (i.e., we would not suddenly use a pronoun without assuming that our addresses would not recognise what that pronoun refers to). When the Recipient is non-pronominal, the Animacy of the Recipient will indicate which construction tends to be more frequently used (more DOC usage is attested for animate Recipient than inanimate Recipient). Overall, the two statistical analyses indicated that the syntactic alternation of ***mem**beri* in the sample are well discriminated by the motivating factors (this is indicated by the *C*-index values in both the CIT and RF models).
 
-- re-state the finding
-
-- highlight limitation:
-
-  - small sample size
-
-  - unanalysed variables due to the limit of context (i.e., discourse accessability of the R and T arguments)
-
-- take home message: further evidence for the probabilistic, usage-based nature of grammar.
+Future studies could replicate this study by expanding the size of the analysed sample in different corpus type. Moreover, the choice of the corpus will also need to allow the analysis of Discourse Accessibility of the arguments, which the present study excluded. In sum, this paper provides further evidence for the probabilistic, multifactorial, usage-based nature of grammar.
 
 ## References {.unnumbered}
