@@ -2,7 +2,5 @@
 .Rhistory
 .RData
 .Ruserdata
-*.docx
-*.xlsx
 *.pdf
-.DS_Store
+*DS_Store
