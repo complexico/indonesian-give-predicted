@@ -29,8 +29,11 @@ For the current study (accepted for publication in *[Linguistik
 Indonesia](https://ojs.linguistik-indonesia.org/index.php/linguistik_indonesia)*),
 the paper has been written entirely in R using
 [Quarto](https://quarto.org) and the source .qmd file is named
-`give-factor.qmd`. That file contains the main text of the paper and the
-R code chunks for computations.
+[`give-factor.qmd`](https://github.com/complexico/indonesian-give-predicted/blob/main/give-factor.qmd)
+(the [PDF pre-print is available on
+*figshare*](https://doi.org/10.6084/m9.figshare.35146330)). That .qmd
+file contains the main text of the paper and the R code chunks for
+computations.
 
 The relevant data for the current study are available under the
 [`excel-data`](https://github.com/complexico/indonesian-give-predicted/tree/main/excel-data),

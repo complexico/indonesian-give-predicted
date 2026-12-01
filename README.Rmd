@@ -26,7 +26,7 @@ knitr::opts_chunk$set(
 
 This repository branches out from [the one](https://github.com/gederajeg/berikan/tree/0.0.2) [@rajeg2022] for a related previous study [@rajeg2023] of the GIVE verb in Standard Indonesian. The commits history from [the previous repo](https://github.com/gederajeg/berikan/tree/0.0.2) are included here.
 
-For the current study (accepted for publication in *[Linguistik Indonesia](https://ojs.linguistik-indonesia.org/index.php/linguistik_indonesia)*), the paper has been written entirely in R using [Quarto](https://quarto.org) and the source .qmd file is named `give-factor.qmd`. That file contains the main text of the paper and the R code chunks for computations.
+For the current study (accepted for publication in *[Linguistik Indonesia](https://ojs.linguistik-indonesia.org/index.php/linguistik_indonesia)*), the paper has been written entirely in R using [Quarto](https://quarto.org) and the source .qmd file is named [`give-factor.qmd`](https://github.com/complexico/indonesian-give-predicted/blob/main/give-factor.qmd) (the [PDF pre-print is available on *figshare*](https://doi.org/10.6084/m9.figshare.35146330)). That .qmd file contains the main text of the paper and the R code chunks for computations.
 
 The relevant data for the current study are available under the [`excel-data`](https://github.com/complexico/indonesian-give-predicted/tree/main/excel-data), which were then re-exported into [`data`](https://github.com/complexico/indonesian-give-predicted/tree/main/data) as tab-separated plain-text files.
 
