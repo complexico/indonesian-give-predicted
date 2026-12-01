@@ -4,8 +4,8 @@ authors:
   - family-names: Rajeg
     given-names: Gede Primahadi Wijaya
     orcid: https://orcid.org/0000-0002-2047-8621
-title: "Data dan kode pemrograman R untuk “Meninjau kembali pandangan klasik terkait perilaku konstruksional *memberi* vs. *memberikan*: Suatu kajian dari perspektif linguistik korpus kuantitatif dan Gramatika Konstruksional”"
-version: 0.0.2
-date-released: 2022-07-26
+title: "Supplementary materials for “Predicting the ditransitive alternation of “memberi” ‘give’ in Standard Indonesian with Conditional Inference Trees and Random Forests"
+version: 0.0.1
+date-released: 2026-12-01
 license: cc-by-nc-4.0
-repository-code: "https://github.com/gederajeg/berikan"
+repository-code: "https://github.com/complexico/indonesian-give-predicted"
