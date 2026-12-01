@@ -1,6 +1,6 @@
 Supplementary materials for “Predicting the ditransitive alternation of
 “memberi” ‘give’ in Standard Indonesian with Conditional Inference Trees
-and Random Forests
+and Random Forests”
 ================
 [Gede Primahadi Wijaya Rajeg](https://share.google/7rAsRAt0iW4dAv5U0)
 <a itemprop="sameAs" content="https://orcid.org/0000-0002-2047-8621" href="https://orcid.org/0000-0002-2047-8621" target="orcid.widget" rel="noopener noreferrer" style="vertical-align:top;"><img src="https://orcid.org/sites/default/files/images/orcid_16x16.png" style="width:1em;margin-right:.5em;" alt="ORCID iD icon"></a>
@@ -20,12 +20,29 @@ Commons Attribution-NonCommercial 4.0 International License</a>.<br />
 This repository branches out from [the
 one](https://github.com/gederajeg/berikan/tree/0.0.2) ([Rajeg,
 2022](#ref-rajeg2022)) for a related previous study ([Rajeg,
-2023](#ref-rajeg2023)) of the GIVE verb in Standard Indonesian.
+2023](#ref-rajeg2023)) of the GIVE verb in Standard Indonesian. The
+commits history from [the previous
+repo](https://github.com/gederajeg/berikan/tree/0.0.2) are included
+here.
 
-For the current study, the paper is written entirely in R using
+For the current study (accepted for publication in *[Linguistik
+Indonesia](https://ojs.linguistik-indonesia.org/index.php/linguistik_indonesia)*),
+the paper has been written entirely in R using
 [Quarto](https://quarto.org) and the source .qmd file is named
 `give-factor.qmd`. That file contains the main text of the paper and the
 R code chunks for computations.
+
+The relevant data for the current study are available under the
+[`excel-data`](https://github.com/complexico/indonesian-give-predicted/tree/main/excel-data),
+which were then re-exported into
+[`data`](https://github.com/complexico/indonesian-give-predicted/tree/main/data)
+as tab-separated plain-text files.
+
+Note that the file named `df_beri.txt` inside `data`, all files inside
+[`figs`](https://github.com/complexico/indonesian-give-predicted/tree/main/figs),
+the files named `memberi.txt` as well as `memberikan.txt`,
+`analysis-code.R`, and `memberi_memberikan_code.R` were used in the
+previous study ([Rajeg, 2023](#ref-rajeg2023)).
 
 The associated paper is part of the [Ditransitive Construction in
 Standard
