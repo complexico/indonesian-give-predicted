@@ -440,14 +440,16 @@ tribble(~Value, ~Interpretation,
 
 As briefly mentioned in @sec-data-analysis, the RF model quantifies the averaged importance of the independent variables over many conditional inference trees. The RF was produced using the `cforest()` function from the `party` R package [@hothorn_party_2026; @levshina2015, 297]. The variable importance measure was then computed (on the basis of the output of the `cforest()`) using the `varimp()` function from the `party` R package [@hothorn_party_2026; @levshina2015, 298]. This variable importance measure was visualised as a dot chart using the `dotchart()` function in the base R installation (see @fig-rforest).
 
-```{r random-forest-computation}
+```{r}
+#| label: fig-mtry
+#| fig-cap: "Determining the mtry value for Random Forest."
+#| fig-asp: 0.7
+#| fig-width: 7
+#| include: false
 #| echo: false
 #| warning: false
-#| eval: false
-#| include: false
 
-set.seed(4000)
-
+set.seed(7220)
 # determining mtry
 tuned <- randomForest::tuneRF(
   x = conc3 |> 
@@ -469,6 +471,18 @@ tuned <- randomForest::tuneRF(
   plot       = TRUE
 )
 best_mtry <- tuned[which.min(tuned[, 2]), 1]
+```
+
+
+```{r random-forest-computation}
+#| echo: false
+#| warning: false
+#| eval: true
+#| include: false
+
+set.seed(4000)
+
+dir.create("data-output")
 
 dtr_rf <- party::cforest(Construction ~ Pronominality_Rec + 
                            Pronominality_Th +
@@ -485,8 +499,8 @@ dtr_rf <- party::cforest(Construction ~ Pronominality_Rec +
 
 dtr_varimp <- party::varimp(dtr_rf, conditional = TRUE)
 
-write_rds(dtr_rf, file = "data/dtr_rf.rds")
-write_rds(dtr_varimp, file = "data/dtr_varimp.rds")
+write_rds(dtr_rf, file = "data-output/dtr_rf.rds")
+write_rds(dtr_varimp, file = "data-output/dtr_varimp.rds")
 ```
 
 ```{r}
@@ -495,8 +509,8 @@ write_rds(dtr_varimp, file = "data/dtr_varimp.rds")
 #| fig-asp: 0.7
 #| fig-width: 7
 
-dtr_rf <- read_rds("data/dtr_rf.rds")
-dtr_varimp <- read_rds("data/dtr_varimp.rds")
+dtr_rf <- read_rds("data-output/dtr_rf.rds")
+dtr_varimp <- read_rds("data-output/dtr_varimp.rds")
 dtr_varimp2 <- sort(round(dtr_varimp, 3), decreasing = TRUE)
 
 dotchart(sort(dtr_varimp), pch = 21, bg = "royalblue")
