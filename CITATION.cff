@@ -1,11 +1,59 @@
-cff-version: 1.1.0
-message: "If you use this software, please cite it as below."
+# This CITATION.cff file was generated with cffinit.
+# Visit https://bit.ly/cffinit to generate yours today!
+
+cff-version: 1.2.0
+title: >-
+  Supplementary materials for “Predicting the ditransitive
+  alternation of “memberi” ‘give’ in Standard Indonesian
+  with Conditional Inference Trees and Random Forests
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
 authors:
-  - family-names: Rajeg
-    given-names: Gede Primahadi Wijaya
-    orcid: https://orcid.org/0000-0002-2047-8621
-title: "Supplementary materials for “Predicting the ditransitive alternation of “memberi” ‘give’ in Standard Indonesian with Conditional Inference Trees and Random Forests"
-version: 0.0.1
-date-released: 2026-12-01
-license: cc-by-nc-4.0
-repository-code: "https://github.com/complexico/indonesian-give-predicted"
+  - given-names: Gede Primahadi Wijaya
+    family-names: Rajeg
+    email: primahadi_wijaya@unud.ac.id
+    affiliation: Udayana University
+    orcid: 'https://orcid.org/0000-0002-2047-8621'
+identifiers:
+  - type: doi
+    value: 10.6084/m9.figshare.35180158
+    description: Figshare upload version
+repository-code: 'https://github.com/complexico/indonesian-give-predicted'
+url: >-
+  https://figshare.com/projects/Ditransitive_Construction_in_Standard_Indonesian/282855
+abstract: >-
+  A previous study on the verb memberi ‘give’ in Standard
+  Indonesian reveals that the verb can appear relatively
+  equally frequently with the Double Object Construction
+  (encoding both the Recipient and the Theme as unmarked
+  noun phrases) and the Indirect Object Construction
+  (encoding the Theme as an unmarked noun phrase while
+  marking the Recipient with a preposition). This paper
+  extends that study by analysing variables that best
+  discriminate the use of the constructions. Conditional
+  Inference Trees and Random Forests models demonstrate that
+  features of the Recipient (its pronominality and animacy)
+  play a role in discriminating the choice of the
+  constructions. These results partly converge with findings
+  from previous corpus studies of GIVE verbs in English and
+  German. In sum, this paper provides further evidence for
+  the probabilistic, multivariable nature of grammar.
+keywords:
+  - ditransitive construction
+  - ditransitive verb
+  - GIVE verb
+  - conditional inference trees
+  - random forests
+  - quantitative corpus linguistics
+  - quantitative syntax
+  - probabilistic syntax
+  - Austronesian
+  - Standard Indonesian
+  - dative alternation
+  - ditransitive alternation
+  - corpus linguistics
+license: CC-BY-NC-SA-4.0
+version: 0.0.2
+date-released: '2026-12-02'

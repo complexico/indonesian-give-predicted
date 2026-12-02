@@ -148,7 +148,7 @@ Gede Primahadi Wijaya Rajeg
 
 *Fakultas Ilmu Budaya, Universitas Udayana*
 
-my email
+primahadi_wijaya\@unud.ac.id
 :::
 
 ::: {custom-style="AbstractTitle"}
@@ -157,7 +157,9 @@ my email
 
 ::: {custom-style="Abstract"}
 *Penelitian terdahulu terhadap verba “memberi” di Bahasa Indonesia menemukan kemunculan berimbang verba tersebut dalam dua konstruksi dwitransitif: Konstruksi Objek Ganda (merealisasikan Penerima dan Tema sebagai frasa nomina) dan Konstruksi Objek Taklangsung (merealisasikan Penerima dalam frasa preposisi dan Tema sebagai frasa nomina). Teknik kuantitatif “Conditional Inference Trees” dan “Random Forests” diterapkan untuk menentukan variabel yang membedakan pilihan penggunaan konstruksi tersebut. Hasil penelitian menunjukkan bahwa (i) bentuk realisasi Penerima (pronomina atau non-pronomina) dan (ii) kebernyawaan (“animacy”) dari Penerima berperan dalam pilihan kedua konstruksi tersebut. Temuan ini sejalan dengan sebagian temuan dari kajian kuantitatif untuk verba serupa di bahasa Inggris dan Jerman. Secara umum, makalah ini menunjukkan bukti lanjutan bahwa tatabahasa secara umum bersifat probabilistik dan multivariabel.*
+:::
 
+::: {custom-style="_KeywordList"}
 ***kata kunci**: konstruksi dwitransitif, alternasi sintaksis, linguistik korpus kuantitatif, Austronesia*
 :::
 
@@ -167,7 +169,9 @@ my email
 
 ::: {custom-style="Abstract"}
 A previous study on the verb *memberi* ‘give’ in Standard Indonesian reveals that the verb can appear relatively equally frequently with the *Double Object Construction* (encoding both the Recipient and the Theme as unmarked noun phrases) and the *Indirect Object Construction* (encoding the Theme as an unmarked noun phrase while marking the Recipient with a preposition). This paper extends that study by analysing variables that best discriminate the use of the constructions. *Conditional Inference Trees* and *Random Forests* models demonstrate that features of the Recipient (its pronominality and animacy) play a role in discriminating the choice of the constructions. These results partly converge with findings from previous corpus studies of GIVE verbs in English and German. In sum, this paper provides further evidence for the probabilistic, multivariable nature of grammar.
+:::
 
+::: {custom-style="_KeywordList"}
 **keywords**: ditransitive construction, syntactic alternation, quantitative corpus linguistics, Austronesian
 :::
 
@@ -294,7 +298,7 @@ The Secundative Alignment is excluded in this paper because it is not attested i
 
 ### Data source {#sec-data-source}
 
-This paper re-uses the open usage data of *memberi* [available at @rajeg2022]. The data are in the form of keyword-in-context (KWIC)/concordance display (see @fig-concord). In such a display, the target verb (under the column `NODE`) is surrounded by the preceding (`LEFT`) and following (`RIGHT`) contexts; the slash (e.g., “/nn”, “/sc”) represents the part-of-speech (POS) tagging of each word-token.
+This paper re-uses the open usage data of *memberi* [available at @rajeg2022]. The data are in the form of keyword-in-context (KWIC)/concordance display (see @fig-concord). In such a display, the target verb (under the column `NODE`) is surrounded by the preceding (`LEFT`) and following (`RIGHT`) contexts; the slash (e.g., “/nn”, “/sc”) represents the part-of-speech (POS) tagging of each word-token.\
 
 ```{r}
 #| label: fig-concord
@@ -340,7 +344,7 @@ The choice of CIT and RF for this paper is motivated by their suitability for sp
 
 ### Data and code availability {#sec-open-data}
 
-This paper was written entirely in *Quarto* (https://quarto.org), using R [@r_2026] in [RStudio](https://posit.co/downloads) (version 2026.11.0). *Quarto* allows interweaving regular text and programmatic R code for statistical analyses, visualisations, and reproducibility. The interlinear glosses were produced using the `glossr` R package [@montes_glossr]. The underlying *Quarto* file and relevant data for this paper are openly available at \[**to be given after peer review**\].
+This paper was written entirely in *Quarto* (https://quarto.org), using R [@r_2026] in [RStudio](https://posit.co/downloads) (version 2026.11.0). *Quarto* allows interweaving regular text and programmatic R code for statistical analyses, visualisations, and reproducibility. The interlinear glosses were produced using the `glossr` R package [@montes_glossr]. The underlying *Quarto* file and relevant data for this paper are openly available at <https://github.com/complexico/indonesian-give-predicted>.
 
 ## Results and Discussion
 
@@ -416,6 +420,7 @@ dtr_ctree_pred <- unlist(party::treeresponse(dtr))[c(FALSE, TRUE)]
 dtr_ctree_c_index <- round(Hmisc::somers2(dtr_ctree_pred, (as.numeric(conc3$Construction) - 1))[1], digits = 2)
 ```
 
+\
 Accuracy of correct predictions of classifying the construction choice by the model is calculated by adding the diagonal (i.e., `{r} table(predict(dtr), conc3$Construction)[1]` + `{r} table(predict(dtr), conc3$Construction)[4]`) and dividing by the total number of observations (i.e., `{r} sum(table(predict(dtr), conc3$Construction))`). For @tbl-citree-predict, the correct predictions are `{r} correct_prediction` or `{r} correct_prediction * 100`% of the total observations. If the CIT model algorithm merely assigned the usage tokens of *memberi* randomly into the two constructions, the model would be correct in about 50% of the cases. A stricter baseline is the “No Information Rate” (NIR), the accuracy of always predicting the most frequent construction (the IOC): `{r} unname(table(conc3$Construction)[names(table(conc3$Construction))=="IOC"])`/`{r} nrow(conc3)` = `{r} unname(round(citree_predict$overall[names(citree_predict$overall) == "AccuracyNull"] * 100, digits = 2))`% [see @schweinberger2026]. According to the output of the `confusionMatrix()` function in the `caret` R package (short for **C**lassification **A**nd **RE**gression **T**raining) [@khun_caret], the accuracy of the correct predictions by the CIT model (`{r} correct_prediction * 100`%) is significantly better than the NIR value (`{r} unname(round(citree_predict$overall[names(citree_predict$overall) == "AccuracyNull"] * 100, digits = 2))`%) that simply predicts the majority of the construction every time (*p* = `{r} round(citree_predict$overall[names(citree_predict$overall) == "AccuracyPValue"], 5)`).
 
 It should be noted that the actual observation of the DOC in the concordance data is `{r} table(conc3$Construction)[names(table(conc3$Construction)) == "DOC"]` tokens while the IOC is `{r} table(conc3$Construction)[names(table(conc3$Construction)) == "IOC"]` tokens; this can be seen in the sums of the columns in @tbl-citree-predict. The sums of the rows in @tbl-citree-predict, then, indicate that the CIT model slightly overpredicts the DOC by `{r} tbl_citree_predict[1,3]-tbl_citree_predict[3,1]` tokens (from the actual observation of `{r} table(conc3$Construction)[names(table(conc3$Construction)) == "DOC"]` tokens in the sample), and underpredicts the IOC by the same number.
@@ -433,8 +438,6 @@ tribble(~Value, ~Interpretation,
         "*C* ≥ 0.9", "outstanding discrimination") |> 
   knitr::kable()
 ```
-
-
 
 ### The Random Forests (RF) model {#sec-rforest-result}
 
@@ -472,7 +475,6 @@ tuned <- randomForest::tuneRF(
 )
 best_mtry <- tuned[which.min(tuned[, 2]), 1]
 ```
-
 
 ```{r random-forest-computation}
 #| echo: false
@@ -537,7 +539,8 @@ dtr_rf_pred <- unlist(party::treeresponse(dtr_rf))[c(FALSE, TRUE)]
 dtr_rf_c_index <- round(Hmisc::somers2(dtr_rf_pred, as.numeric(conc3$Construction) - 1)[1], digits = 2)
 ```
 
-The correct predictions are `{r} correct_prediction_rforest` or `{r} correct_prediction_rforest * 100`% of the total `{r} tbl_rforest_predict[9]` observations. That accuracy is significantly greater than the majority-class baseline (i.e., the “No Information Rate” [NIR] value of `{r} unname(round(rforest_predict$overall[names(rforest_predict$overall) == "AccuracyNull"] * 100, digits = 2))`%) (*p*`{r} ifelse(rforest_predict$overall[names(rforest_predict$overall) == "AccuracyPValue"] < 0.0001, " < 0.0001", paste(" = ", prettyNum(rforest_predict$overall[names(rforest_predict$overall) == "AccuracyPValue"], scientific = F), sep = ""))`). The *C*-index for the goodness-of-fit of the data of the RF model is `{r} unname(dtr_rf_c_index)`, which, according to @tbl-c-index-scale, indicates that the RF model exhibits ‘excellent discrimination’.
+\
+The correct predictions are `{r} correct_prediction_rforest` or `{r} correct_prediction_rforest * 100`% of the total `{r} tbl_rforest_predict[9]` observations. That accuracy is significantly greater than the majority-class baseline (i.e., the “No Information Rate” \[NIR\] value of `{r} unname(round(rforest_predict$overall[names(rforest_predict$overall) == "AccuracyNull"] * 100, digits = 2))`%) (*p*`{r} ifelse(rforest_predict$overall[names(rforest_predict$overall) == "AccuracyPValue"] < 0.0001, " < 0.0001", paste(" = ", prettyNum(rforest_predict$overall[names(rforest_predict$overall) == "AccuracyPValue"], scientific = F), sep = ""))`). The *C*-index for the goodness-of-fit of the data of the RF model is `{r} unname(dtr_rf_c_index)`, which, according to @tbl-c-index-scale, indicates that the RF model exhibits ‘excellent discrimination’.
 
 ### Discussion {#sec-discussion}
 
@@ -551,6 +554,16 @@ The aim of this paper is to extend the previous corpus study of *memberi* ‘giv
 
 The central finding from this paper partly converges with previous quantitative studies of GIVE verbs, especially in English and German. In particular, this paper found that the choice of DOC vs. IOC is also predicted by the pronominality of the Recipient (@fig-citree). Pronominal Recipients are preferred in the DOC over the IOC (@fig-citree, Node 2). While this paper did not directly analyse Discourse Accessibility (i.e., givenness of the R and T arguments), which is a clear limitation of this paper, pronominal expression of an argument could be viewed as an indirect clue to the givenness of that argument (i.e., one would not suddenly use a pronoun without assuming that the addressees would recognise what the pronoun refers to). When the Recipient is non-pronominal, the animacy of the Recipient indicates which construction tends to be used more frequently (more DOC usage is attested for animate Recipients than inanimate Recipients). Overall, the two statistical analyses indicated that the choice between the constructions can be predicted with acceptable (CIT) to excellent (RF) discrimination, as the *C*-index values show. More generally, this paper provides further evidence for the probabilistic, multivariable nature of syntactic alternation and grammar.
 
-Future studies could expand the sample and use different types of corpora. Moreover, the corpus should also allow the analysis of Discourse Accessibility of the arguments, which this paper excluded. With a larger sample (more tokens), logistic regression analysis could also be performed. 
+Future studies could expand the sample and use different types of corpora. Moreover, the corpus should also allow the analysis of Discourse Accessibility of the arguments, which this paper excluded. With a larger sample (more tokens), logistic regression analysis could also be performed.
 
-## References {.unnumbered}
+::: {custom-style="DATE"}
+Note
+:::
+
+::: {custom-style="First Paragraph"}
+The author appreciates the reviewers’ constructive and encouraging comments on the paper.
+:::
+
+::: {custom-style="DATE"}
+References
+:::
