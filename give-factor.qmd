@@ -344,7 +344,7 @@ The choice of CIT and RF for this paper is motivated by their suitability for sp
 
 ### Data and code availability {#sec-open-data}
 
-This paper was written entirely in *Quarto* (https://quarto.org), using R [@r_2026] in [RStudio](https://posit.co/downloads) (version 2026.11.0). *Quarto* allows interweaving regular text and programmatic R code for statistical analyses, visualisations, and reproducibility. The interlinear glosses were produced using the `glossr` R package [@montes_glossr]. The underlying *Quarto* file and relevant data for this paper are openly available at <https://github.com/complexico/indonesian-give-predicted>.
+This paper was written entirely in *Quarto* (https://quarto.org), using R [@r_2026] in [RStudio](https://posit.co/downloads) (version 2026.11.0). *Quarto* allows interweaving regular text and programmatic R code for statistical analyses, visualisations, and reproducibility. The interlinear glosses were produced using the `glossr` R package [@montes_glossr]. The underlying *Quarto* file and relevant data for this paper are openly available at <https://github.com/complexico/indonesian-give-predicted> [@Rajeg2026].
 
 ## Results and Discussion
 

@@ -13,6 +13,7 @@ and Random Forests”
 inside this repository are licensed under the
 <a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">Creative
 Commons Attribution-NonCommercial 4.0 International License</a>.<br />
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24834676.svg)](https://doi.org/10.5281/zenodo.24834676)
 <!-- badges: end -->
 
 ## Overview
@@ -64,7 +65,7 @@ devtools::session_info()
 #>  collate  en_US.UTF-8
 #>  ctype    en_US.UTF-8
 #>  tz       Asia/Makassar
-#>  date     2026-12-01
+#>  date     2026-12-04
 #>  pandoc   3.10 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64/ (via rmarkdown)
 #>  quarto   1.10.19 @ /Applications/RStudio.app/Contents/Resources/app/quarto/bin/quarto
 #> 
